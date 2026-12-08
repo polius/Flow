@@ -850,17 +850,26 @@ export interface components {
         };
         /** Body_set_album_cover_api_albums__album_id__cover_put */
         Body_set_album_cover_api_albums__album_id__cover_put: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** Body_set_artist_cover_api_artists__artist_id__cover_put */
         Body_set_artist_cover_api_artists__artist_id__cover_put: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** Body_set_playlist_cover_api_playlists__playlist_id__cover_put */
         Body_set_playlist_cover_api_playlists__playlist_id__cover_put: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /**
