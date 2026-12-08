@@ -41,7 +41,9 @@ FROM python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15d
 # bind mount, then re-execs the servers as the unprivileged app user.
 # apk upgrade: the pinned base image only carries the Alpine packages from
 # the day it was built, and Dependabot can't see them. Upgrading here picks
-# up security fixes without waiting for an upstream rebuild.
+# up security fixes without waiting for an upstream rebuild — but only when
+# this layer actually re-runs, which is why the release build skips the cache
+# for the runtime stage (see release.yml).
 RUN apk upgrade --no-cache \
  && apk add --no-cache nginx tini bash ffmpeg su-exec \
  && addgroup -g 1000 flow \
