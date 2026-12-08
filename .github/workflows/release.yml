@@ -89,6 +89,13 @@ jobs:
           provenance: mode=max
           cache-from: type=gha,scope=release
           cache-to: type=gha,scope=release,mode=max
+          # The runtime stage runs `apk upgrade` to pick up Alpine security
+          # fixes the pinned base image predates. Restoring that layer from a
+          # previous release would keep its old packages instead, so a release
+          # would ship exactly the vulnerabilities the weekly image scan flags.
+          # Rebuild this stage every time; the frontend/backend stages stay
+          # cached.
+          no-cache-filters: runtime
 
       - name: Generate artifact attestation
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
