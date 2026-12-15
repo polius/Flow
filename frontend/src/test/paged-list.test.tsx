@@ -94,9 +94,12 @@ describe("letter rail", () => {
   const press = (name: string) => fireEvent.pointerDown(screen.getByRole("button", { name }));
 
   it("jumps to the first row of the pressed letter", () => {
-    // jsdom has neither pointer capture nor hit testing.
-    Element.prototype.setPointerCapture ??= () => {};
-    Element.prototype.hasPointerCapture ??= () => true;
+    // jsdom has no hit testing, and since 31.1 it implements pointer capture
+    // but never has an "active" pointer, so the real setPointerCapture throws
+    // and aborts the pointerdown handler. Replace both outright: `??=` would
+    // leave the native method in place.
+    Element.prototype.setPointerCapture = () => {};
+    Element.prototype.hasPointerCapture = () => true;
     document.elementFromPoint = () => null;
     const onJump = vi.fn();
     render(<LetterRail label="Songs" letters={letters} onJump={onJump} />);
