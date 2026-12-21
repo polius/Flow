@@ -14,7 +14,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # ---- Stage 2: python dependencies -------------------------------------------
-FROM python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd AS backend
+FROM python:3.15-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b AS backend
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 # requirements.txt is the hashed lock compiled from requirements.in, so
@@ -32,7 +32,7 @@ RUN set -eux; \
     python -m compileall -q -j 0 --invalidation-mode checked-hash /opt/venv/lib
 
 # ---- Stage 3: runtime --------------------------------------------------------
-FROM python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd AS runtime
+FROM python:3.15-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b AS runtime
 # tini: PID 1 signal handling. bash: the start script uses `wait -n`
 # and pipefail — kept on real bash for predictability, not busybox ash.
 # ffmpeg: scan-time loudness analysis; its absence degrades gracefully —
