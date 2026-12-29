@@ -22,6 +22,12 @@ updates:
     directory: "/frontend"
     schedule:
       interval: "daily"
+    ignore:
+      # TypeScript major releases (6.x, 7.x) are blocked until
+      # openapi-typescript and typescript-eslint widen their peer ranges.
+      - dependency-name: "typescript"
+        update-types:
+          - "version-update:semver-major"
     groups:
       npm-patch:
         update-types:
